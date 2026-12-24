@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1024"><stop offset="0" stop-color="#15337F"/><stop offset="1" stop-color="#0A1B4D"/></linearGradient>
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="320" cy="140" r="760"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="white" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="840"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4EAF8"/></linearGradient>
+    <filter id="shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#030B26" flood-opacity="0.38"/></filter>
+    <g id="add" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M556 262 A56 56 0 0 1 612 318 V434 A56 56 0 0 1 556 490"/>
+      <path d="M382 434 V762"/>
+    </g>
+    <g id="s" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M556 262 H438 A56 56 0 0 0 382 318 V434 A56 56 0 0 0 438 490 H590 A76 76 0 0 1 666 566 V686 A76 76 0 0 1 590 762 H382"/>
+    </g>
+    <mask id="gap" maskUnits="userSpaceOnUse" x="200" y="100" width="700" height="800"><rect x="200" y="100" width="700" height="800" fill="#fff"/><use href="#s" stroke="#000" stroke-width="100"/></mask>
+    <clipPath id="clip"><path d="M657.600 0 c128.252 0 192.378 0 241.364 24.960 a229 229 0 0 1 100.077 100.077 c24.960 48.986 24.960 113.112 24.960 241.364 L1024 657.600 c0 128.252 0 192.378 -24.960 241.364 a229 229 0 0 1 -100.077 100.077 c-48.986 24.960 -113.112 24.960 -241.364 24.960 L366.400 1024 c-128.252 0 -192.378 0 -241.364 -24.960 a229 229 0 0 1 -100.077 -100.077 c-24.960 -48.986 -24.960 -113.112 -24.960 -241.364 L0 366.400 c0 -128.252 0 -192.378 24.960 -241.364 a229 229 0 0 1 100.077 -100.077 c48.986 -24.960 113.112 -24.960 241.364 -24.960 Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+    <rect width="1024" height="1024" fill="url(#glow)"/>
+    <g filter="url(#shadow)">
+      <rect x="148" y="196" width="728" height="540" rx="72" fill="none" stroke="url(#white)" stroke-width="44"/>
+      <path d="M344 758 L312 828 M680 758 L712 828" fill="none" stroke="url(#white)" stroke-width="44" stroke-linecap="round"/>
+      <g transform="translate(512,466) scale(0.66) translate(-524,-512)" fill="none" stroke="url(#white)" stroke-width="74" stroke-linecap="round" stroke-linejoin="round">
+        <g mask="url(#gap)"><use href="#add"/></g>
+        <use href="#s"/>
+      </g>
+    </g>
+  </g>
+</svg>

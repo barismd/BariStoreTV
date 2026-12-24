@@ -1,0 +1,35 @@
+{
+  "apiVersion": 1,
+  "minBariStore": "1.6.8",
+  "id": "io.github.barismd.baristoretv",
+  "name": "BariStoreTV",
+  "author": "barismd",
+  "version": "1.0.0",
+  "updateURL": "https://github.com/barismd/BariStoreTV/releases/latest/download/BariStoreTV.bsm",
+  "devices": ["tv"],
+  "runtime": {"abi": "json-1", "access": ["devices"]},
+  "commands": {"refresh": "run"},
+  "wasm": "refresh.wasm",
+  "news": [
+    {
+      "title": "Set up your Apple TV",
+      "body": "1. Connect the iPhone and the Apple TV to the same Wi-Fi.\n2. On the Apple TV open Settings › Remotes and Devices › Remote App and Devices, and stay there.\n3. In BariStore open Options › Modules › BariStoreTV › Pair an Apple TV, and type the code the TV shows.\n4. On the Apple TV turn on Settings › Privacy & Security › Developer Mode.\n5. Open Actions › Featured on the same page, choose an app and tap Install on Apple TV."
+    },
+    {
+      "title": "Refresh when you get home",
+      "body": "Apps signed with a free Apple ID stop after 7 days. The iPhone can ask you to refresh them each time it joins your Wi-Fi.\n\n1. Open Shortcuts › Automation › New Automation › Wi-Fi.\n2. Choose your network at home, then Run Immediately.\n3. Add the a-Shell action Execute Command and type\nbaristore module io.github.barismd.baristoretv refresh\n4. Under Show More set Open the app to Yes.\n\nBariStore opens and asks. Tap Continue. The Apple TV must be on and on the same Wi-Fi. For fewer questions choose Time of Day, once or twice a week, in place of Wi-Fi."
+    },
+    {
+      "title": "Your own IPA files",
+      "body": "Add the file with Add IPA, then choose Install on Apple TV. An app that is not made for Apple TV is refused before anything is signed. An Apple TV app is refused on the iPhone in the same way."
+    },
+    {
+      "title": "Limits of a free Apple ID",
+      "body": "Apple allows three apps on a device at a time and ten new App IDs in seven days. An app with an extension, such as a row on the Home Screen, uses more than one App ID. TVContainer runs other apps inside itself, which helps with the first limit."
+    },
+    {
+      "title": "Where the apps come from",
+      "body": "Every app is open source and is downloaded from its own project. BariStoreTV changes nothing in them and hosts none of them. Where the project does not change its file later, BariStore checks the download against a fixed fingerprint."
+    }
+  ]
+}

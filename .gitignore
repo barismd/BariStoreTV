@@ -1,0 +1,4 @@
+*.bsm
+*.pem
+*.ipa
+__pycache__/
