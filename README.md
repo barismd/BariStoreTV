@@ -4,7 +4,7 @@
 
 # BariStoreTV
 
-Open-source apps for your Apple TV, installed from your iPhone.<br>A module for [BariStore](https://github.com/barismd/BariStore) 1.6.8 or later.
+Open-source apps for your Apple TV, installed from your iPhone.<br>A module for [BariStore](https://github.com/barismd/BariStore) 1.7.0 or later.
 
 **[Download](https://github.com/barismd/BariStoreTV/releases/latest/download/BariStoreTV.bsm)**
 
@@ -56,14 +56,17 @@ Keep both devices on the same Wi-Fi.
 
 ## Refresh
 
-With a free Apple ID, apps stop after 7 days. Tap **refresh** in the module's settings, or let the iPhone ask when you get home:
+With a free Apple ID, apps stop after 7 days. Open your Apple TV in **My Apps** and tap **Refresh all**, or let a Shortcut do it, also while the iPhone is locked:
 
-1. In Shortcuts create an **Automation › Wi-Fi** for your home network and choose **Run Immediately**.
-2. Add a-Shell's **Execute Command** with the line below and set **Open the app** to **Yes**.
+1. In BariStore open **Options › Modules › BariStoreTV** and turn on **Run without asking**.
+2. In Shortcuts create an **Automation** (Time of Day, or your home Wi-Fi) and choose **Run Immediately**.
+3. Add a-Shell's **Execute Long Command** with the line below. Below iOS 27 use **Execute Command** and set **Open the app** to **Yes**.
 
 ```sh
-baristore module io.github.barismd.baristoretv refresh
+baristore refresh io.github.barismd.baristoretv
 ```
+
+The Apple TV must be on and on the same Wi-Fi. Version 1.1.0 removed the old command `baristore module io.github.barismd.baristoretv refresh`: change it in your Shortcuts.
 
 <details>
 <summary><b>Build and verify</b></summary>

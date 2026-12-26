@@ -1,4 +1,4 @@
-"""Builds BariStoreTV.bsm from module.json, apps.json, icons, assets and logo.png.
+"""Builds BariStoreTV.bsm from module.json, apps.json and icon.png.
 
     python3 build.py --key /path/to/module.pem
 
@@ -20,7 +20,6 @@ OURS = ("source", "licence")        # for README.md and check.py, not fields of 
 def manifest():
     m = json.loads((HERE / "module.json").read_text("utf-8"))
     m["icon"] = base64.b64encode((HERE / "icon.png").read_bytes()).decode()
-    m["assets"] = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted((HERE / "assets").iterdir())}
     m["featured"] = []
     for app in json.loads((HERE / "apps.json").read_text("utf-8")):
         if not (HERE / "icons" / (app["icon"] + ".png")).is_file():
@@ -53,7 +52,6 @@ def main():
     files = {"module.json": raw}
     if args.key:
         files["signature.json"] = signature(raw, args.key).encode()
-    files.update({"assets/" + name: (HERE / "assets" / name).read_bytes() for name in m["assets"]})
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as z:
         for name, data in files.items():        # the same input gives the same package
